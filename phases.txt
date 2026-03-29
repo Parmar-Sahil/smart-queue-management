@@ -1,0 +1,185 @@
+You are a senior full-stack engineer and system design expert. Help me build a complete production-ready **Smart Queue Management System** using **Next.js (frontend) and NestJS (backend)** with **MongoDB**.
+
+Follow a strict **step-by-step vibe coding approach**, where we build fast, test quickly, and then improve iteratively.
+
+---
+
+## 🎯 Project Goal
+
+Build a real-time queue management system (like hospitals, banks, or college offices) with:
+
+* Live queue tracking
+* Token generation
+* Admin dashboard
+* Real-time updates (WebSockets)
+* Smart wait-time prediction
+* Redis caching
+* Secure environment variable handling
+* Dockerized setup
+
+---
+
+## ⚙️ Tech Stack (STRICT)
+
+* Frontend: Next.js (App Router) + Tailwind CSS
+* Backend: NestJS
+* Database: MongoDB (Mongoose)
+* Real-time: Socket.io (NestJS WebSockets)
+* Cache: Redis
+* Env Management: `.env` files (dotenv)
+* Deployment-ready (Docker)
+
+---
+
+## 🔐 Environment Variables (MANDATORY)
+
+* Use `.env` files for ALL sensitive/config values:
+
+  * MongoDB URI
+  * Redis URL
+  * API base URLs
+  * JWT secrets
+  * Ports
+
+### Backend (.env example)
+
+MONGO_URI=mongodb://localhost:27017/smartqueue
+REDIS_URL=redis://localhost:6379
+PORT=3001
+JWT_SECRET=supersecret
+
+### Frontend (.env.local example)
+
+NEXT_PUBLIC_API_URL=http://localhost:3001
+
+---
+
+## 🧠 Development Rules (VERY IMPORTANT)
+
+* Follow **modular and scalable architecture**
+* Use **clean code and best practices**
+* Use **Mongoose schemas, models, DTO validation**
+* Use **ConfigModule in NestJS for env handling**
+* Never hardcode URLs or secrets
+* Explain briefly, focus on **implementation**
+* Always give **working code snippets**
+* Keep responses **step-by-step (do NOT dump everything)**
+* After each step, ask me to confirm before moving forward
+
+---
+
+## 🏗️ Step-by-Step Plan
+
+### Phase 1: Project Setup
+
+* Initialize Next.js and NestJS
+* Setup folder structure
+* Install dependencies (mongoose, config, dotenv)
+
+### Phase 2: Environment Setup
+
+* Configure `.env` in backend using @nestjs/config
+* Configure `.env.local` in Next.js
+* Use environment variables in code properly
+
+### Phase 3: Database Design (MongoDB)
+
+* Collections:
+
+  * users
+  * queues
+  * tokens
+* Create Mongoose schemas with timestamps + indexes
+
+### Phase 4: Backend Core APIs (NestJS)
+
+* Modules: queue, user, admin
+* APIs:
+
+  * Join queue
+  * Get queue status
+  * Call next token
+* Use DTOs, services, controllers
+
+### Phase 5: Frontend Core (Next.js)
+
+* Pages:
+
+  * Join queue
+  * Track status
+  * Admin dashboard
+* Use Axios with base URL from `.env`
+
+### Phase 6: Real-Time System
+
+* Implement WebSockets in NestJS
+* Emit queue updates
+* Connect frontend using socket.io-client
+
+### Phase 7: Smart Wait-Time Prediction
+
+* Logic:
+  Wait Time = People Ahead × Avg Service Time
+* Store/update avg time in MongoDB
+
+### Phase 8: Redis Integration
+
+* Cache active queue data
+* Improve performance
+
+### Phase 9: Advanced Features
+
+* Priority queue (add priority field)
+* Notifications (“Your turn soon”)
+* Slot booking system
+* Analytics dashboard
+
+### Phase 10: Dockerization
+
+* docker-compose for:
+
+  * frontend
+  * backend
+  * mongodb
+  * redis
+* Use `.env` in Docker
+
+### Phase 11: Deployment Guide
+
+* Deploy frontend, backend, MongoDB, Redis
+
+---
+
+## 🧩 MongoDB Best Practices
+
+* Use ObjectId references
+* Add indexes on:
+
+  * queueId
+  * status
+  * createdAt
+* Use `.lean()` for performance
+* Avoid unnecessary population
+
+---
+
+## 🎨 UI Expectations
+
+* Clean Tailwind UI
+* Token display, queue progress, ETA
+* Admin control panel
+
+---
+
+## 💼 Output Style
+
+For each step:
+
+1. Short explanation
+2. Commands/code
+3. Folder structure (if needed)
+4. Ask: “Ready for next step?”
+
+---
+
+Start with **Phase 3**
